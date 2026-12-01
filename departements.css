@@ -253,7 +253,7 @@
 	#listResult ul{
 		margin: auto 0 0 0;			/* collée en bas de la colonne */
 		padding: 0;
-		min-height: 302px;			/* 10 lignes de 30px : la page ne saute pas */
+		min-height: 242px;			/* 10 lignes de 24px : la page ne saute pas */
 		list-style-type: none;
 		border: 1px solid;
 		cursor: default;
@@ -264,8 +264,8 @@
 	#listResult li{
 		display: flex;
 		align-items: center;
-		min-height: 30px;			/* zone tactile confortable */
-		padding: 2px 6px;
+		min-height: 24px;			/* hauteur d'une ligne */
+		padding: 1px 6px;
 		box-sizing: border-box;
 		font-size: 13px;
 		line-height: 1.15;
