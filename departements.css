@@ -412,9 +412,10 @@
 		column-gap: 8px;
 		row-gap: 3px;
 		align-items: start;
+		align-content: start;		/* les lignes restent serrées en haut, sans se répartir sur la hauteur de la boîte */
 		position: relative;
 		width: min(94vw, 460px);
-		min-height: 340px;			/* zone verte assez haute : le total reste en bas */
+		min-height: 250px;			/* zone verte assez haute : le total reste en bas */
 		max-height: 92vh;
 		overflow-y: auto;
 		margin: 0;
