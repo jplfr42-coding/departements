@@ -97,7 +97,7 @@
 	#listPrefs + h6 + h6{
 		position: relative;
 		top: -30px;
-		margin-top: -14px;
+		margin-top: -8px;
 	}
 
 	/* "Cliquer sur une ville..." : suit la 2e liste remontée */
@@ -306,7 +306,7 @@
 		grid-column: 1 / -1;
 		grid-row: 3;
 		width: 100%;
-		margin: 0;
+		margin: -44px 0 0 0;		/* carte remontée dans la zone blanche en haut à gauche, sous le bas du texte d'aide */
 		touch-action: manipulation;	/* zoom au pincement oui, double tap non (évite un clic involontaire) */
 	}
 
@@ -337,17 +337,36 @@
 		font-size: 12px;
 		font-weight: normal;
 	}
-	#listPrefs + h6{				/* 1er paragraphe : sous la liste "Choix de préfectures" */
+	/* 1er paragraphe : sous la liste de gauche (en place) ; la carte remonte derrière son bas */
+	#listPrefs + h6{
 		grid-column: 1;
 		grid-row: 2;
+		z-index: 2;
+		pointer-events: none;		/* un tap passe à travers le texte */
 	}
-	#listPrefs + h6 + h6{			/* "Pour valider..." (s'il est séparé) : sous la carte */
-		grid-column: 1 / -1;
-		grid-row: 4;
+
+	/* petits écrans : le texte passe sur plus de lignes, la carte monte un peu moins */
+	@media (max-width: 379px){
+		.map__image{
+			margin-top: -8px;
+		}
 	}
-	#listResult + h6{				/* "Cliquer sur une ville..." : sous la liste "Pour le département" */
+
+	/* écrans un peu plus larges : le texte ne dépasse pas la zone blanche à gauche de la pointe du Nord */
+	@media (min-width: 400px){
+		#listPrefs + h6{
+			max-width: calc(45vw - 10px);
+		}
+	}
+	/* "Cliquer sur une ville..." : sous la liste "Pour le département" */
+	#listResult + h6{
 		grid-column: 2;
 		grid-row: 2;
+	}
+	/* "Pour valider..." (s'il est séparé) : sous la carte */
+	#listPrefs + h6 + h6{
+		grid-column: 1 / -1;
+		grid-row: 4;
 	}
 
 	pre{
