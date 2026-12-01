@@ -94,14 +94,14 @@
 	}
 
 	/* "Pour valider..." : suite du 1er paragraphe, même décalage */
-	h6:nth-of-type(2){
+	#listPrefs + h6 + h6{
 		position: relative;
 		top: -30px;
 		margin-top: -14px;
 	}
 
 	/* "Cliquer sur une ville..." : suit la 2e liste remontée */
-	h6:nth-of-type(3){
+	#listResult + h6{
 		position: relative;
 		top: -60px;
 	}
@@ -337,15 +337,15 @@
 		font-size: 12px;
 		font-weight: normal;
 	}
-	h6:first-of-type{				/* 1er paragraphe : sous la liste "Choix de préfectures" */
+	#listPrefs + h6{				/* 1er paragraphe : sous la liste "Choix de préfectures" */
 		grid-column: 1;
 		grid-row: 2;
 	}
-	h6:nth-of-type(2){				/* "Pour valider..." : sous la carte */
+	#listPrefs + h6 + h6{			/* "Pour valider..." (s'il est séparé) : sous la carte */
 		grid-column: 1 / -1;
 		grid-row: 4;
 	}
-	h6:nth-of-type(3){				/* "Cliquer sur une ville..." : sous la liste "Pour le département" */
+	#listResult + h6{				/* "Cliquer sur une ville..." : sous la liste "Pour le département" */
 		grid-column: 2;
 		grid-row: 2;
 	}
