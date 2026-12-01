@@ -1,0 +1,432 @@
+/*
+	Départements (Fichier CSS)
+	Jeu consistant à cocher les préfectures et sous-préfectures d'un département
+	puis de localiser ce dernier sur la carte de France
+
+	Lapalus Jean-Pierre © Février 2025
+*/
+
+/* ===== ORDINATEUR : écran large (mise en page d'origine) ===== */
+@media screen and (min-width: 1001px){
+	body{
+    	max-width: 1400px;
+		zoom: normal;
+		/*background-color: grey;*/
+		font-family: sans-serif;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+
+	/***** MAP SVG *****/
+
+	.map__image{
+		width: 970px;
+		/*border: 1px solid;*/
+		position: absolute;
+		top: 10px;
+		left: 280px;
+	}
+
+	.map__image path{
+		fill: grey;
+		stroke: black;
+		stroke-width: 1px;
+		transition: fill 0.5s;
+	}
+	
+	.map__image path:hover{
+		fill: darkgrey;
+		transition: fill 0.5s;
+	}
+	
+	#question::first-line{
+		font-size: 18px;
+	}
+	
+
+	/***** TABLEAUS DES LISTES *****/
+
+	#listResult{
+		position: relative;
+		top: 30px;
+	}
+
+	/* les 2 listes */
+	#listPrefs ul,
+	#listResult ul{
+		position: relative;
+		top: -10px;
+		width: 200px;
+		height: 210px;
+		list-style-type: none;
+		border: 1px solid;
+		cursor: default;
+	}
+
+	/* ensemble des lignes */
+	#listPrefs li,
+	#listResult li{
+		position: relative;
+		left: -40px;
+		padding-left: 10px;
+		width: 115%;
+	}
+	
+	/* 1ère ligne des résultats = préfecture */
+	#listResult li:first-of-type{
+		/* il faut donner une largeur et hauteur sinon pas sélectionné */
+		width: 115%;
+		height: 22px;
+		background-color: IndianRed;
+	}
+
+	/* lignes survolées */
+	#listPrefs li:hover,
+	#listResult li:hover{
+		background-color: orange;
+	}
+
+	h6:first-of-type{
+		position: relative;
+		top: -30px;
+	}
+
+	pre{
+        position: relative;
+		top: 100px;
+	}
+
+	/***** DIALOGUES *****/
+
+	/* dialogues juste/faux et comparaison */
+	#dialFaux,
+	#comparaison,
+	#dialFin{  /* définition du calque de non interaction */
+		display: none;  /* invisible par défaut */
+		position: absolute; /* couvre toute la page */
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		height: 100%;
+		background-color: rgb(0, 255, 0, 0.5);	/* 0.7 = 70% d'opacité */
+	}
+
+	/* #dialogue > div{ // div dont le parent est #dialogue */
+    #dialFaux div{ /* définition du dialogue */
+        width: 25%;
+		height: 160px;
+		background-color: rgb(255, 0, 0, 0.7);
+        text-align: center;
+        margin: 20%;    /* à gauche à 20% de la largeur */
+    }
+
+	#dialFaux div p:nth-child(2){
+		font-size: 14px;
+	}
+
+	#comparaison > div{ /* définition du dialogue */
+        /* div dont le parent est #comparaison (concerne la 1ère <div> seulement) */
+        position: absolute;
+        width: 640px;
+        height: 340px;
+		background-color: rgb(0, 255, 0, 0.7); /* par défaut : vert transparent */
+        margin: 20%;    /* à gauche à 20% de la largeur */
+    }
+
+	#comparaison div p{
+		position: relative;
+		left: 20px;
+	}
+
+	#comparaison > div > p span{	/* le span du titre seulement, pas les lignes de résultats */
+		position: relative;
+		left: 228px;
+	}
+
+	#res{
+        position: relative;
+		top: -15px;
+		left: 20px;
+		width: 230px;
+        height: 210px;
+		padding: 0px 10px;
+		background-color: rgb(0, 255, 10, 0.6);
+	}
+
+	#points{
+        position: relative;
+		top: -225px;
+		left: 280px;
+		width: 80px;
+		height: 210px;
+	}
+
+	#pref{
+        position: relative;
+		top: -435px;
+		left: 370px;
+		width: 230px;
+        height: 210px;
+		padding: 0px 10px;
+		background-color: rgb(0, 255, 10, 0.6);
+	}
+
+	#total{
+        position: relative;
+		top: -420px;
+		left: 20px;
+		font-size: 14px;
+	}
+
+	#comparaison button{
+        position: relative;
+		top: -450px;
+        left: 520px;
+        width: 100px;
+        height: 36px;
+        font-size: 18px;
+        font-weight: bold;
+        border: 2px solid;
+        border-radius: 10px;
+    }
+	
+	#dialFin div{ /* définition du dialogue */
+		margin: 10% 25%;    /* top: 10% left: 25% */
+        width: auto;
+		height: 8em;
+		background-color: rgba(255, 255, 0, 0.7);
+        text-align: center;
+		padding: 20px 40px 20px 40px;
+	}
+}
+
+
+/* ===== SMARTPHONE / TABLETTE : écran étroit, mise en page verticale ===== */
+@media screen and (max-width: 1000px){
+	html{
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body{
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px 8px;
+		max-width: 640px;
+		margin: 0 auto;
+		padding: 8px;
+		box-sizing: border-box;
+		font-family: sans-serif;
+		font-size: 14px;
+		font-weight: bold;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+
+	/***** LES 2 LISTES, CÔTE À CÔTE EN HAUT *****/
+
+	#listPrefs,
+	#listResult{
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		line-height: 1.2;
+	}
+	#listPrefs{ grid-column: 1; grid-row: 1; }
+	#listResult{ grid-column: 2; grid-row: 1; }
+
+	/* le n° ou le nom du département sous le libellé */
+	#listResult span{
+		display: block;
+		font-size: 17px;
+		color: darkred;
+	}
+
+	#listPrefs ul,
+	#listResult ul{
+		margin: auto 0 0 0;			/* collée en bas de la colonne */
+		padding: 0;
+		min-height: 302px;			/* 10 lignes de 30px : la page ne saute pas */
+		list-style-type: none;
+		border: 1px solid;
+		cursor: default;
+		box-sizing: border-box;
+	}
+
+	#listPrefs li,
+	#listResult li{
+		display: flex;
+		align-items: center;
+		min-height: 30px;			/* zone tactile confortable */
+		padding: 2px 6px;
+		box-sizing: border-box;
+		font-size: 13px;
+		line-height: 1.15;
+		touch-action: manipulation;	/* pas de zoom au double tap */
+		-webkit-user-select: none;
+		user-select: none;
+	}
+
+	/* une ligne vidée disparait : les suivantes remontent comme sur ordinateur */
+	#listPrefs li:empty,
+	#listResult li:empty{
+		display: none;
+	}
+
+	/* 1ère ligne des résultats = préfecture : toujours visible, même vide */
+	#listResult li:first-of-type{
+		display: flex;
+		background-color: IndianRed;
+	}
+
+	/* tap : retour visuel */
+	#listPrefs li:active,
+	#listResult li:active{
+		background-color: orange;
+	}
+
+
+	/***** LA CARTE EN DESSOUS, PLEINE LARGEUR *****/
+
+	.map__image{
+		grid-column: 1 / -1;
+		grid-row: 2;
+		width: 100%;
+		margin: 0;
+		touch-action: manipulation;	/* zoom au pincement oui, double tap non (évite un clic involontaire) */
+	}
+
+	.map__image svg{
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.map__image path{
+		fill: grey;
+		stroke: black;
+		stroke-width: 1px;
+	}
+
+	/* survol seulement avec une souris (sinon le gris clair "colle" après un tap) */
+	@media (hover: hover){
+		.map__image path{ transition: fill 0.5s; }
+		.map__image path:hover{ fill: darkgrey; }
+		#listPrefs li:hover,
+		#listResult li:hover{ background-color: orange; }
+	}
+
+	/* textes d'aide, sous la carte */
+	h6{
+		grid-column: 1 / -1;
+		margin: 0;
+		font-size: 12px;
+		font-weight: normal;
+	}
+	h6:first-of-type{ grid-row: 3; }
+	h6:nth-of-type(2){ grid-row: 4; }
+
+	pre{
+		display: none;
+	}
+
+
+	/***** DIALOGUES : plein écran, centrés *****/
+
+	#dialFaux,
+	#comparaison,
+	#dialFin{
+		display: none;				/* le JS passe en flex */
+		position: fixed;			/* fixed (et non absolute) : visible même si la page est défilée */
+		inset: 0;
+		z-index: 10;
+		align-items: center;
+		justify-content: center;
+		background-color: rgb(0, 255, 0, 0.5);
+	}
+
+	/* juste / faux */
+	#dialFaux div{
+		width: min(86vw, 360px);
+		height: auto;
+		margin: 0;
+		padding: 12px;
+		box-sizing: border-box;
+		background-color: rgb(255, 0, 0, 0.7);
+		text-align: center;
+	}
+	#dialFaux div p{
+		margin: 6px 0;
+	}
+	#dialFaux div p:nth-child(2){
+		font-size: 13px;
+	}
+
+	/* comparaison : 3 colonnes (vos réponses | points | solution), lignes alignées */
+	#comparaison > div{
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		column-gap: 8px;
+		row-gap: 3px;
+		align-items: start;
+		width: min(94vw, 460px);
+		max-height: 92vh;
+		overflow-y: auto;
+		margin: 0;
+		padding: 12px;
+		box-sizing: border-box;
+		font-size: 13px;
+		line-height: 1.2;
+		background-color: rgb(0, 255, 0, 0.85);
+	}
+	#comparaison > div > p{
+		grid-column: 1 / -1;
+		grid-row: 1;
+		margin: 0 0 4px 0;
+	}
+	/* les 3 colonnes disparaissent : leurs lignes (<span>) deviennent des cellules de la grille */
+	#res,
+	#points,
+	#pref{
+		display: contents;
+	}
+	#res > span{ grid-column: 1; }
+	#points > span{ grid-column: 2; white-space: nowrap; }
+	#pref > span{ grid-column: 3; }
+	#res br,
+	#points br,
+	#pref br{
+		display: none;
+	}
+	#comparaison > div > p span{
+		margin-left: 6px;
+	}
+	#total{
+		grid-column: 1 / -1;
+		margin-top: 6px;
+		font-size: 13px;
+		font-weight: normal;
+	}
+	#comparaison button{
+		grid-column: 1 / -1;
+		justify-self: end;
+		width: 110px;
+		height: 44px;				/* zone tactile confortable */
+		margin-top: 6px;
+		font-size: 18px;
+		font-weight: bold;
+		border: 2px solid;
+		border-radius: 10px;
+	}
+
+	/* fin de partie */
+	#dialFin div{
+		width: min(90vw, 420px);
+		height: auto;
+		margin: 0;
+		padding: 20px;
+		box-sizing: border-box;
+		background-color: rgba(255, 255, 0, 0.7);
+		text-align: center;
+	}
+}
