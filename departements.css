@@ -47,9 +47,10 @@
 
 	/***** TABLEAUS DES LISTES *****/
 
+	/* 2e liste remontée à la suite du texte d'aide (60px de moins qu'avant) */
 	#listResult{
 		position: relative;
-		top: 30px;
+		top: -30px;
 	}
 
 	/* les 2 listes */
@@ -97,6 +98,12 @@
 		position: relative;
 		top: -30px;
 		margin-top: -14px;
+	}
+
+	/* "Cliquer sur une ville..." : suit la 2e liste remontée */
+	h6:nth-of-type(3){
+		position: relative;
+		top: -60px;
 	}
 
 	pre{
