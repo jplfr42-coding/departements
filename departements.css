@@ -18,6 +18,11 @@
 	}
 
 
+	/* le bouton zoom ne sert que sur smartphone */
+	#btnZoom{
+		display: none;
+	}
+
 	/***** MAP SVG *****/
 
 	.map__image{
@@ -320,6 +325,42 @@
 		fill: grey;
 		stroke: black;
 		stroke-width: 1px;
+	}
+
+	/* bouton zoom : par dessus la carte, dans l'Atlantique, vers le bas à gauche */
+	#btnZoom{
+		grid-column: 1;
+		grid-row: 3;
+		align-self: end;
+		justify-self: start;
+		z-index: 4;
+		width: 56px;
+		height: 46px;
+		margin: 0 0 40px 6px;
+		padding: 0;
+		font-size: 14px;
+		font-weight: bold;
+		border: 2px solid;
+		border-radius: 10px;
+		background-color: #f0f0f0;
+		touch-action: manipulation;
+	}
+
+	/* carte zoomée x4 : on la fait défiler dans son cadre, au doigt */
+	.map__image.zoom{
+		margin-top: 0 !important;		/* pendant le zoom, la carte ne remonte pas sous le texte d'aide */
+		overflow: auto;
+		overscroll-behavior: contain;
+		background-color: white;
+		outline: 1px solid grey;
+		-webkit-overflow-scrolling: touch;
+	}
+	.map__image.zoom svg{
+		width: 400%;
+		max-width: none;
+	}
+	.map__image.zoom path{
+		stroke-width: 0.4px;		/* trait fin : le dessin est agrandi 4 fois */
 	}
 
 	/* survol seulement avec une souris (sinon le gris clair "colle" après un tap) */

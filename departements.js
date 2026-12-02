@@ -163,7 +163,7 @@ const mapDiv = document.querySelector(".map__image");
 const btnZoom = document.createElement("button");
 btnZoom.id = "btnZoom";
 btnZoom.type = "button";
-btnZoom.textContent = "Zoom ×4";
+btnZoom.textContent = "Zoom";
 document.body.appendChild(btnZoom);
 let zoomed = false;
 
