@@ -297,7 +297,7 @@ function openDialFaux() {
     for( const s of sousPrefs )
         laSolution.innerHTML += "<em>"+ s +"</em>";
 
-    dial.style.backgroundColor = "rgb(255, 0, 0, 0.5)";   // rouge transparent
+    dial.style.backgroundColor = "rgb(255, 0, 255, 0.5)";   // rouge transparent
     dial.style.display = "flex";    // on affiche, jusqu'au clic sur OK
 }
 
