@@ -272,15 +272,36 @@ function openDialFaux() {
     lesSpan[0].innerHTML = clicNum +" : "+ clicName;
     totalPoints -= 3;   // Mauvaise localisation -3 points
     lesSpan[1].innerHTML = totalPoints;
+
+    // révision : préfecture et sous-préfectures du département demandé
+    let laSolution = laDiv.querySelector("#solution");
+    if( !laSolution ){  // créé une seule fois, en dernière ligne du dialogue
+        laSolution = document.createElement("p");
+        laSolution.id = "solution";
+        laDiv.appendChild(laSolution);
+    }
+    // la préfecture en premier dans une case rouge (comme dans la liste des résultats), puis les sous-préfectures triées
+    const sousPrefs = tabPrefs.slice(1).filter( s => s !== "" ).sort( (a, b) => a.localeCompare(b, "fr") );
+    laSolution.innerHTML = "À localiser : <b>"+ departNum +" - "+ departName +"</b>"
+        + '<em class="pref">'+ tabPrefs[0] +'</em>';
+    for( const s of sousPrefs )
+        laSolution.innerHTML += "<em>"+ s +"</em>";
+
     dial.style.backgroundColor = "rgb(255, 0, 0, 0.5)";   // rouge transparent
     dial.style.display = "flex";    // on affiche
+    ouvertLe = Date.now();
 
-    // pendant un certain temps
-    timeoutID = setTimeout(
-        function(){
-            dial.style.display = "none";    // puis on efface
-        },3000
-    )
+    // on referme en touchant l'écran, ou automatiquement au bout de 8 secondes
+    dial.onclick = fermerDialFaux;
+    clearTimeout(timeoutID);
+    timeoutID = setTimeout( fermerDialFaux, 8000 );
+}
+
+let ouvertLe = 0;   // heure d'ouverture du dialogue rouge
+function fermerDialFaux(){
+    if( Date.now() - ouvertLe < 500 ) return;   // pas de fermeture par un double tap involontaire
+    clearTimeout(timeoutID);
+    document.querySelector("#dialFaux").style.display = "none";
 }
 
 // affiche dialogue de fin

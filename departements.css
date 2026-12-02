@@ -134,7 +134,10 @@
 	/* #dialogue > div{ // div dont le parent est #dialogue */
     #dialFaux div{ /* définition du dialogue */
         width: 25%;
-		height: 160px;
+		min-height: 160px;	/* grandit avec la liste des préfectures */
+		height: auto;
+		align-self: flex-start;	/* pas d'étirement sur toute la hauteur du calque */
+		padding-bottom: 8px;
 		background-color: rgb(255, 0, 0, 0.7);
         text-align: center;
         margin: 20%;    /* à gauche à 20% de la largeur */
@@ -142,6 +145,27 @@
 
 	#dialFaux div p:nth-child(2){
 		font-size: 14px;
+	}
+
+	/* révision : préfecture et sous-préfectures du département demandé */
+	#dialFaux div p:nth-child(3){
+		font-size: 14px;
+		text-align: left;
+		margin: 8px 14px 0 14px;
+		padding-top: 6px;
+		border-top: 1px solid rgb(0, 0, 0, 0.4);
+	}
+	/* une ville par ligne ; la préfecture dans une case rouge, comme dans la liste des résultats */
+	#solution em{
+		display: block;
+		font-style: normal;
+		padding: 1px 6px;
+		border: 1px solid transparent;	/* même alignement pour toutes les lignes */
+	}
+	#solution em.pref{
+		background-color: darkred;		/* rouge foncé : reste visible sur le fond rouge de la boite */
+		color: white;
+		border-color: black;
 	}
 
 	#comparaison > div{ /* définition du dialogue */
@@ -444,6 +468,26 @@
 	}
 	#dialFaux div p:nth-child(2){
 		font-size: 13px;
+	}
+	/* révision : préfecture et sous-préfectures du département demandé */
+	#dialFaux div p:nth-child(3){
+		font-size: 13px;
+		text-align: left;
+		margin: 8px 4px 0 4px;
+		padding-top: 6px;
+		border-top: 1px solid rgb(0, 0, 0, 0.4);
+	}
+	/* une ville par ligne ; la préfecture dans une case rouge, comme dans la liste des résultats */
+	#solution em{
+		display: block;
+		font-style: normal;
+		padding: 1px 6px;
+		border: 1px solid transparent;	/* même alignement pour toutes les lignes */
+	}
+	#solution em.pref{
+		background-color: darkred;		/* rouge foncé : reste visible sur le fond rouge de la boite */
+		color: white;
+		border-color: black;
 	}
 
 	/* comparaison : 3 colonnes (vos réponses | points | solution), lignes alignées */
