@@ -471,7 +471,7 @@
 		margin: 0;
 		padding: 12px;
 		box-sizing: border-box;
-		background-color: rgb(255, 130, 130, 0.92);	/* rouge clair */
+		background-color: rgba(160, 10, 10, 0.92);	/* rouge clair */
 		text-align: center;
 	}
 	#dialFaux div p{
