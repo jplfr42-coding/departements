@@ -225,6 +225,7 @@
 @media screen and (max-width: 1000px){
 	html{
 		-webkit-text-size-adjust: 100%;
+		touch-action: pan-x pan-y;	/* pas de zoom de la page à 2 doigts : le pincement zoome la carte (voir le JS) */
 	}
 
 	body{
@@ -312,7 +313,7 @@
 		grid-row: 3;
 		width: 100%;
 		margin: -44px 0 0 0;		/* carte remontée dans la zone blanche en haut à gauche, sous le bas du texte d'aide */
-		touch-action: manipulation;	/* zoom au pincement oui, double tap non (évite un clic involontaire) */
+		touch-action: pan-x pan-y;	/* le pincement à 2 doigts est géré par le JS ; pas de double tap zoom (évite un clic involontaire) */
 	}
 
 	.map__image svg{
@@ -356,11 +357,10 @@
 		-webkit-overflow-scrolling: touch;
 	}
 	.map__image.zoom svg{
-		width: 400%;
-		max-width: none;
+		max-width: none;			/* la largeur est réglée par le JS (échelle du zoom) */
 	}
 	.map__image.zoom path{
-		stroke-width: 0.4px;		/* trait fin : le dessin est agrandi 4 fois */
+		stroke-width: var(--sw, 0.4px);	/* trait fin : réglé par le JS selon l'échelle */
 	}
 
 	/* survol seulement avec une souris (sinon le gris clair "colle" après un tap) */

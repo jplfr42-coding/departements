@@ -140,9 +140,11 @@ listResult.forEach( (clicLI, idx) => {
 // gestion du clic sur la carte
 // paths = tous les départements
 // path = le département cliqué
+let ignoreClicJusqua = 0;   // pas de clic juste après un pincement
 paths.forEach( function( path ){
     path.addEventListener("click", function(){
-        setZoom(false);             // on ramène le zoom à 1 avant d'afficher les boites de résultat
+        if( Date.now() < ignoreClicJusqua ) return;
+        setZoom(false);             // zoom de la carte : retour à x1 avant d'afficher les boites de résultat
         clicNum = depNum( path );   // n° du département
         clicName = depName( path ); // nom du département
 
@@ -154,38 +156,104 @@ paths.forEach( function( path ){
     })
 })
 
-// ===== Bouton zoom x4 (smartphone) =====
-// Zoom : la carte passe à 4 fois sa taille dans son cadre, on la fait défiler au doigt
-// pour trouver un petit département. Le bouton disparait pendant le zoom ;
-// le zoom revient à x1 quand on touche un département, avant l'affichage des résultats.
-// Le bouton n'est visible que sur smartphone (CSS).
+// ===== Zoom de la carte (smartphone) =====
+// Bouton "Zoom" : carte à x4 dans son cadre. Pincement à 2 doigts : zoom de x1 à x12, centré sur les doigts.
+// On fait défiler la carte au doigt pour trouver un petit département. Pendant le zoom le bouton disparait.
+// Quand on touche un département, le zoom revient à x1 avant l'affichage des résultats.
+// (la page elle-même n'est pas zoomable à 2 doigts sur smartphone : voir touch-action dans le CSS)
+const ZOOM_MAX = 12;
 const mapDiv = document.querySelector(".map__image");
+const mapSvg = mapDiv.querySelector("svg");
 const btnZoom = document.createElement("button");
 btnZoom.id = "btnZoom";
 btnZoom.type = "button";
 btnZoom.textContent = "Zoom";
 document.body.appendChild(btnZoom);
-let zoomed = false;
+let zoomed = false;     // la carte est-elle zoomée ?
+let zoomScale = 1;      // échelle actuelle (1 à ZOOM_MAX)
+let pinch = null;       // données du pincement en cours
 
-function setZoom(on){
-    if(on === zoomed) return;       // rien à faire
-    if(on){
-        mapDiv.style.height = mapDiv.getBoundingClientRect().height + "px"; // le cadre garde sa taille
-        mapDiv.classList.add("zoom");
-        // on centre le zoom sur le milieu de la carte
-        mapDiv.scrollLeft = (mapDiv.scrollWidth - mapDiv.clientWidth) / 2;
-        mapDiv.scrollTop = (mapDiv.scrollHeight - mapDiv.clientHeight) / 2;
-        btnZoom.hidden = true;      // plus de bouton pendant le zoom : on se déplace puis on touche un département
-    }else{
-        mapDiv.classList.remove("zoom");
-        mapDiv.style.height = "";
-        btnZoom.hidden = false;     // le bouton réapparait au retour à x1
-    }
-    zoomed = on;
+// zoom smartphone seulement (sur ordinateur, la mise en page est différente)
+function modeSmartphone(){
+    return window.matchMedia("(max-width: 1000px)").matches;
 }
+
+// applique l'échelle ; le point (fx, fy) de la carte (0 à 1) reste sous le point (px, py) du cadre
+function applyZoom(scale, fx, fy, px, py){
+    scale = Math.max(1, Math.min(ZOOM_MAX, scale));
+    if(!zoomed){    // entrée en zoom : le cadre garde sa taille
+        mapDiv.style.height = mapDiv.getBoundingClientRect().height + "px";
+        mapDiv.classList.add("zoom");
+        btnZoom.hidden = true;
+        zoomed = true;
+    }
+    zoomScale = scale;
+    mapSvg.style.width = (scale * 100) + "%";
+    mapDiv.style.setProperty("--sw", Math.min(1, 1.6 / scale) + "px");  // trait plus fin quand on agrandit
+    const r = mapSvg.getBoundingClientRect();
+    mapDiv.scrollLeft = fx * r.width - px;
+    mapDiv.scrollTop = fy * r.height - py;
+}
+
+// retour à x1
+function setZoom(on){
+    if(on){
+        if(!zoomed && modeSmartphone())     // bouton : x4 centré sur la carte
+            applyZoom(4, 0.5, 0.5, mapDiv.clientWidth / 2, mapDiv.clientHeight / 2);
+        return;
+    }
+    if(!zoomed) return;
+    mapDiv.classList.remove("zoom");
+    mapDiv.style.height = "";
+    mapDiv.style.removeProperty("--sw");
+    mapSvg.style.width = "";
+    mapDiv.scrollLeft = 0;
+    mapDiv.scrollTop = 0;
+    btnZoom.hidden = false;     // le bouton réapparait
+    zoomed = false;
+    zoomScale = 1;
+}
+
 btnZoom.addEventListener("click", function(){
-    setZoom(true);                  // zoom x4 ; le retour à x1 se fait au clic sur un département
+    setZoom(true);
 })
+
+// pincement à 2 doigts sur la carte
+function milieu(t){ return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; }
+function ecart(t){ return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+
+mapDiv.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 2 || !modeSmartphone()) return;
+    const m = milieu(e.touches);
+    const r = mapSvg.getBoundingClientRect();
+    pinch = {   // point de la carte sous les doigts, écart et échelle de départ
+        fx: (m.x - r.left) / r.width,
+        fy: (m.y - r.top) / r.height,
+        d0: ecart(e.touches),
+        s0: zoomScale
+    };
+    ignoreClicJusqua = Date.now() + 500;
+}, { passive: true });
+
+mapDiv.addEventListener("touchmove", function(e){
+    if(!pinch || e.touches.length !== 2) return;
+    e.preventDefault();             // le navigateur ne fait pas son propre zoom / défilement
+    const m = milieu(e.touches);
+    const c = mapDiv.getBoundingClientRect();
+    applyZoom(pinch.s0 * ecart(e.touches) / pinch.d0, pinch.fx, pinch.fy,
+              m.x - c.left - mapDiv.clientLeft, m.y - c.top - mapDiv.clientTop);
+    ignoreClicJusqua = Date.now() + 500;
+}, { passive: false });
+
+function finPinch(e){
+    if(!pinch || e.touches.length >= 2) return;
+    pinch = null;
+    ignoreClicJusqua = Date.now() + 500;
+    if(zoomed && zoomScale < 1.08)  // pincé jusqu'à x1 : on quitte le zoom
+        setZoom(false);
+}
+mapDiv.addEventListener("touchend", finPinch);
+mapDiv.addEventListener("touchcancel", finPinch);
 
 // 01-Ain
 function depName(leDep){    // extraction du nom
