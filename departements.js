@@ -275,33 +275,30 @@ function openDialFaux() {
 
     // révision : préfecture et sous-préfectures du département demandé
     let laSolution = laDiv.querySelector("#solution");
-    if( !laSolution ){  // créé une seule fois, en dernière ligne du dialogue
+    if( !laSolution ){  // créés une seule fois, en fin de dialogue : la liste puis le bouton OK
         laSolution = document.createElement("p");
         laSolution.id = "solution";
         laDiv.appendChild(laSolution);
+
+        let btnOk = document.createElement("button");
+        btnOk.id = "okFaux";
+        btnOk.type = "button";
+        btnOk.textContent = "OK";
+        btnOk.addEventListener("click", function(){
+            dial.style.display = "none";    // on ferme, plus de temporisation
+        });
+        laDiv.appendChild(btnOk);
     }
+
     // la préfecture en premier dans une case rouge (comme dans la liste des résultats), puis les sous-préfectures triées
     const sousPrefs = tabPrefs.slice(1).filter( s => s !== "" ).sort( (a, b) => a.localeCompare(b, "fr") );
-    laSolution.innerHTML = "À localiser : <b>"+ departNum +" - "+ departName +"</b>"
+    laSolution.innerHTML = "<b>"+ departNum +" - "+ departName +"</b>"
         + '<em class="pref">'+ tabPrefs[0] +'</em>';
     for( const s of sousPrefs )
         laSolution.innerHTML += "<em>"+ s +"</em>";
 
     dial.style.backgroundColor = "rgb(255, 0, 0, 0.5)";   // rouge transparent
-    dial.style.display = "flex";    // on affiche
-    ouvertLe = Date.now();
-
-    // on referme en touchant l'écran, ou automatiquement au bout de 8 secondes
-    dial.onclick = fermerDialFaux;
-    clearTimeout(timeoutID);
-    timeoutID = setTimeout( fermerDialFaux, 8000 );
-}
-
-let ouvertLe = 0;   // heure d'ouverture du dialogue rouge
-function fermerDialFaux(){
-    if( Date.now() - ouvertLe < 500 ) return;   // pas de fermeture par un double tap involontaire
-    clearTimeout(timeoutID);
-    document.querySelector("#dialFaux").style.display = "none";
+    dial.style.display = "flex";    // on affiche, jusqu'au clic sur OK
 }
 
 // affiche dialogue de fin

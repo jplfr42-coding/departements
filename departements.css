@@ -138,7 +138,7 @@
 		height: auto;
 		align-self: flex-start;	/* pas d'étirement sur toute la hauteur du calque */
 		padding-bottom: 8px;
-		background-color: rgb(255, 0, 0, 0.7);
+		background-color: rgb(255, 130, 130, 0.92);	/* rouge clair */
         text-align: center;
         margin: 20%;    /* à gauche à 20% de la largeur */
     }
@@ -163,9 +163,20 @@
 		border: 1px solid transparent;	/* même alignement pour toutes les lignes */
 	}
 	#solution em.pref{
-		background-color: darkred;		/* rouge foncé : reste visible sur le fond rouge de la boite */
-		color: white;
-		border-color: black;
+		background-color: IndianRed;	/* la case rouge, comme dans la liste des résultats */
+		color: black;
+	}
+
+	/* bouton OK de la boite rouge */
+	#okFaux{
+		display: block;
+		margin: 10px auto 4px auto;
+		width: 100px;
+		height: 36px;
+		font-size: 18px;
+		font-weight: bold;
+		border: 2px solid;
+		border-radius: 10px;
 	}
 
 	#comparaison > div{ /* définition du dialogue */
@@ -460,7 +471,7 @@
 		margin: 0;
 		padding: 12px;
 		box-sizing: border-box;
-		background-color: rgb(255, 0, 0, 0.7);
+		background-color: rgb(255, 130, 130, 0.92);	/* rouge clair */
 		text-align: center;
 	}
 	#dialFaux div p{
@@ -485,9 +496,20 @@
 		border: 1px solid transparent;	/* même alignement pour toutes les lignes */
 	}
 	#solution em.pref{
-		background-color: darkred;		/* rouge foncé : reste visible sur le fond rouge de la boite */
-		color: white;
-		border-color: black;
+		background-color: IndianRed;	/* la case rouge, comme dans la liste des résultats */
+		color: black;
+	}
+
+	/* bouton OK de la boite rouge */
+	#okFaux{
+		display: block;
+		margin: 10px auto 4px auto;
+		width: 100px;
+		height: 44px;		/* zone tactile confortable */
+		font-size: 18px;
+		font-weight: bold;
+		border: 2px solid;
+		border-radius: 10px;
 	}
 
 	/* comparaison : 3 colonnes (vos réponses | points | solution), lignes alignées */
