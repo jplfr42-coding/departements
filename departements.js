@@ -142,6 +142,7 @@ listResult.forEach( (clicLI, idx) => {
 // path = le département cliqué
 paths.forEach( function( path ){
     path.addEventListener("click", function(){
+        setZoom(false);             // on ramène le zoom à 1 avant d'afficher les boites de résultat
         clicNum = depNum( path );   // n° du département
         clicName = depName( path ); // nom du département
 
@@ -151,6 +152,39 @@ paths.forEach( function( path ){
         else 
             openDialComparaison();  // juste
     })
+})
+
+// ===== Bouton zoom x4 (smartphone) =====
+// Zoom : la carte passe à 4 fois sa taille dans son cadre, on la fait défiler au doigt
+// pour trouver un petit département. Le bouton disparait pendant le zoom ;
+// le zoom revient à x1 quand on touche un département, avant l'affichage des résultats.
+// Le bouton n'est visible que sur smartphone (CSS).
+const mapDiv = document.querySelector(".map__image");
+const btnZoom = document.createElement("button");
+btnZoom.id = "btnZoom";
+btnZoom.type = "button";
+btnZoom.textContent = "Zoom ×4";
+document.body.appendChild(btnZoom);
+let zoomed = false;
+
+function setZoom(on){
+    if(on === zoomed) return;       // rien à faire
+    if(on){
+        mapDiv.style.height = mapDiv.getBoundingClientRect().height + "px"; // le cadre garde sa taille
+        mapDiv.classList.add("zoom");
+        // on centre le zoom sur le milieu de la carte
+        mapDiv.scrollLeft = (mapDiv.scrollWidth - mapDiv.clientWidth) / 2;
+        mapDiv.scrollTop = (mapDiv.scrollHeight - mapDiv.clientHeight) / 2;
+        btnZoom.hidden = true;      // plus de bouton pendant le zoom : on se déplace puis on touche un département
+    }else{
+        mapDiv.classList.remove("zoom");
+        mapDiv.style.height = "";
+        btnZoom.hidden = false;     // le bouton réapparait au retour à x1
+    }
+    zoomed = on;
+}
+btnZoom.addEventListener("click", function(){
+    setZoom(true);                  // zoom x4 ; le retour à x1 se fait au clic sur un département
 })
 
 // 01-Ain
